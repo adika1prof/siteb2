@@ -1,4 +1,8 @@
 <?php 
+  include 'inc/cookie.inc.php';
+  // Имя файла журнала
+  define('PATH_LOG', 'path.log');
+  include 'inc/log.inc.php';
   include 'inc/headers.inc.php'; 
 ?>
 <!DOCTYPE html>
@@ -22,6 +26,16 @@
   </div>
 
   <div id="content">
+    <!-- Приветствие -->
+    <?php
+      if ($visitCounter == 1) {
+        echo '<p>Спасибо, что зашли на огонек</p>';
+      } else {
+        echo "<p>Вы зашли к нам $visitCounter раз</p>";
+        echo "<p>Последнее посещение: $lastVisit</p>";
+      }
+    ?>
+    <!-- Приветствие -->
     <!-- Заголовок -->
     <h1><?= $header?></h1>
     <!-- Заголовок -->
@@ -44,6 +58,8 @@
       <li><a href='index.php?id=info'>Информация</a>
       </li>
       <li><a href='index.php?id=gbook'>Гостевая книга</a>
+      </li>
+      <li><a href='index.php?id=log'>Журнал посещений</a>
       </li>
     </ul>
     <!-- Навигация -->
